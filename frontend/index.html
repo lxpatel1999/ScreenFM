@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ScreenFM Live Commentary</title>
+  <style>
+    body { font-family: sans-serif; margin: 2em; }
+    #events { white-space: pre-wrap; background: #f4f4f4; padding: 1em; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>ScreenFM Live Commentary</h1>
+  <div id="events">Connecting...</div>
+  <script>
+    const ws = new WebSocket('ws://' + location.host);
+    ws.onopen = () => { document.getElementById('events').textContent = 'Connected. Waiting for events...'; };
+    ws.onmessage = (e) => {
+      const prev = document.getElementById('events').textContent;
+      document.getElementById('events').textContent = prev + '\n' + e.data;
+    };
+    ws.onclose = () => { document.getElementById('events').textContent += '\n[WebSocket closed]'; };
+  </script>
+</body>
+</html>
