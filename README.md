@@ -1,74 +1,113 @@
-# ScreenFM
+# ScreenFM - AI Podcast Companion
 
-A privacy-first, local podcast-style live commentary tool based on your screen activity.
+ScreenFM transforms your screen activity into an AI-powered podcast that follows your context in real-time, creating an entertaining and educational audio companion.
 
-## Features
-- Local screen capture and OCR (Tesseract)
-- Local LLM topic inference (Ollama)
-- PII redaction (Presidio)
-- Streams sanitized topics to browser for live narration (Azure OpenAI Realtime)
+## 🎯 Mission Statement
 
-## Prerequisites
-- Windows (tested)
-- Python 3.10+
-- Node.js 18+
-- Tesseract OCR (add to PATH)
-- Ollama (local LLM, e.g., llama3, mistral)
-- Azure OpenAI Realtime deployment + API key
-## Ollama Setup
+### Prerequisites
+- Node.js 18+ installed
+- Modern web browser (Chrome, Firefox, Safari, Edge)
 
-1. Install Ollama from https://ollama.com/download and start it.
-2. Pull a suitable model (e.g., llama3):
-	```powershell
-	ollama pull llama3
-	```
-3. The backend expects Ollama to be running at `http://localhost:11434` with a model named `llama3` (edit `main.py` to change model).
+### Installation & Startup
 
-## Azure OpenAI Realtime Integration (Outline)
-
-- The backend includes a stub for sending topic events to Azure OpenAI Realtime (see `send_to_azure_openai` in `main.py`).
-- Full integration requires a browser-side WebRTC client and Azure OpenAI DataChannel setup.
-- See Azure documentation for deploying and connecting to the Realtime API.
-
-## Project Structure
-- `backend/` — Python backend (screen capture, OCR, LLM, PII redaction, WebSocket server)
-- `frontend/` — Node.js/JS frontend (WebSocket client, WebRTC, UI)
-
-## Quickstart
-
-### 1. Backend Setup
+#### Windows (PowerShell)
 ```powershell
-cd backend
-pip install -r requirements.txt
+# Run the setup script
+.\install-and-run.ps1
 ```
 
-### 2. Frontend Setup
-```powershell
-cd frontend
+#### macOS/Linux (Bash)
+```bash
+# Make the script executable and run
+chmod +x install-and-run.sh
+./install-and-run.sh
+```
+
+#### Manual Installation
+```bash
+# Install dependencies
 npm install
+
+# Start the development server
+npm run dev
 ```
 
-### 3. Running the App
+The application will open automatically in your default browser at `http://localhost:5173`
 
-#### Start backend (Python):
-```powershell
-python main.py
+## 🎯 How to Use
+
+1. **Start Recording**: Click the "Start Recording" button to begin monitoring
+2. **Simulate Screen Content**: Type or paste text into the textarea to simulate screen activity
+3. **Privacy Filtering**: Watch as sensitive information is automatically filtered
+4. **AI Podcast Generation**: The AI host generates contextual commentary based on your content
+5. **Audio Playback**: Click "Play" to hear the simulated podcast segment
+
+## 🔧 Features Demonstrated
+
+- **Screen Content Simulation**: Mimics periodic screen capture
+- **Privacy Protection**: Filters emails, phone numbers, passwords, and other sensitive data
+- **AI Commentary**: Generates entertaining, educational podcast-style content
+- **Real-time Processing**: Updates every 5 seconds while recording
+- **Topic Transition**: Seamlessly switches topics based on screen content
+
+## 🏗️ Technical Architecture
+
+This proof-of-concept demonstrates the core ScreenFM workflow:
+
+```
+Screen Content → Privacy Filter → AI Processing → Audio Generation
 ```
 
-#### Start frontend (Node.js):
-```powershell
-node server.js
-```
+### Core Components:
+- **React Frontend**: Modern, responsive interface
+- **Privacy Engine**: Pattern-based sensitive data filtering
+- **AI Integration**: OpenAI GPT for content generation
+- **State Management**: Persistent storage for user preferences
 
-#### Open the frontend in your browser (see frontend/server.js for port)
+## 🚧 Production Implementation Notes
 
----
+For a full desktop application, the following components would be added:
 
-## Notes
-- Tesseract must be installed and added to your PATH.
-- Ollama must be running locally for LLM topic inference.
-- Azure OpenAI Realtime and API key required for narration (see frontend for config).
+### Native Screen Capture
+- Windows: Win32 API or Windows.Graphics.Capture
+- Cross-platform: Electron with desktopCapturer API
+- OCR: Tesseract.js or cloud-based solutions
 
----
+### Real-time Audio
+- OpenAI GPT-4 Real-time API integration
+- WebRTC for low-latency audio streaming
+- Audio buffer management for smooth playback
 
-This is an MVP. See backend/main.py and frontend/ for details and extension points.
+### Enhanced Privacy
+- Machine learning-based PII detection
+- User-configurable sensitivity levels
+- Local processing to minimize data transmission
+
+### System Integration
+- Background service for continuous monitoring
+- System tray controls
+- Hot key support for quick controls
+
+## 🔐 Privacy & Security
+
+- All text processing happens locally before AI analysis
+- Aggressive filtering removes common PII patterns
+- User controls for recording and data handling
+- No persistent storage of sensitive screen content
+
+## 🛠️ Development
+
+Built with:
+- **React 19** - Modern UI framework
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Utility-first styling
+- **Shadcn/ui** - Component library
+- **Vite** - Fast development server
+
+## 📝 License
+
+This is a hackathon proof-of-concept. For production use, ensure compliance with:
+- Screen recording permissions
+- Privacy regulations (GDPR, CCPA)
+- AI service terms of use
+- Audio processing requirements

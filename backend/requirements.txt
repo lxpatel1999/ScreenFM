@@ -1,8 +1,0 @@
-mss
-pytesseract
-ollama
-presidio-analyzer
-presidio-anonymizer
-websockets
-Pillow
-requests
